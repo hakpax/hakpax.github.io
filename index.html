@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakpax</title>
+<meta name="description" content="Hakpax: an offline IT and security practice companion. Coming soon.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0A1624; --text: #E6F0F8; --muted: #8097AB;
+    --frame: #5CC8FF; --brace: #FF6E40; --link: #5CC8FF; --divider: #31485D;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #F3F7FA; --text: #0B1A28; --muted: #566A7C;
+      --frame: #0A6AA6; --brace: #D9431F; --link: #0A6AA6; --divider: #C0CAD4;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: Onest, Inter, "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 24px; text-align: center;
+  }
+  main { max-width: 34rem; }
+  .mark { width: 96px; height: 96px; }
+  h1 { font-size: 2.5rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; margin: 24px 0 8px; }
+  .line { color: var(--muted); font-size: 1.125rem; margin: 0; }
+  .about { font-size: 1.0625rem; line-height: 1.55; margin: 32px 0 0; }
+  .soon {
+    display: inline-block; margin: 32px 0 0; padding: 6px 14px;
+    border: 1px solid var(--divider); border-radius: 999px;
+    font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .contact { margin: 32px 0 0; font-size: 1rem; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Hakpax logo">
+    <path d="M20 4H4V44H20M28 4H44V44H28" fill="none" stroke="var(--frame)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M12 12H14Q17 12 17 15V21.5L20 24L17 26.5V33Q17 36 14 36H12M36 12H34Q31 12 31 15V21.5L28 24L31 26.5V33Q31 36 34 36H36" fill="none" stroke="var(--brace)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>Hakpax</h1>
+  <p class="line">Real commands, in scope.</p>
+  <p class="about">An offline IT and security practice companion. Open source, no account, no connection needed.</p>
+  <p class="soon">Coming soon</p>
+  <p class="contact"><a href="mailto:info@hakpax.org">info@hakpax.org</a></p>
+</main>
+</body>
+</html>
