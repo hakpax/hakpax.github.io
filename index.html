@@ -2,56 +2,192 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hakpax</title>
-<meta name="description" content="Hakpax: an offline IT and security practice companion. Coming soon.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-  :root {
-    --bg: #0A1624; --text: #E6F0F8; --muted: #8097AB;
-    --frame: #5CC8FF; --brace: #FF6E40; --link: #5CC8FF; --divider: #31485D;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #F3F7FA; --text: #0B1A28; --muted: #566A7C;
-      --frame: #0A6AA6; --brace: #D9431F; --link: #0A6AA6; --divider: #C0CAD4;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: Onest, Inter, "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 32px 24px; text-align: center;
-  }
-  main { max-width: 34rem; }
-  .mark { width: 96px; height: 96px; }
-  h1 { font-size: 2.5rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; margin: 24px 0 8px; }
-  .line { color: var(--muted); font-size: 1.125rem; margin: 0; }
-  .about { font-size: 1.0625rem; line-height: 1.55; margin: 32px 0 0; }
-  .soon {
-    display: inline-block; margin: 32px 0 0; padding: 6px 14px;
-    border: 1px solid var(--divider); border-radius: 999px;
-    font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-  }
-  .contact { margin: 32px 0 0; font-size: 1rem; }
-  a { color: var(--link); text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
-</style>
+<title>Hakpax: practise networking and security by doing</title>
+<meta name="description" content="Practise subnetting and the shell in a simulation, and keep real Linux commands in your pocket. Free, offline. Not released yet.">
+<link rel="canonical" href="https://hakpax.org/">
+<link rel="alternate" hreflang="en" href="https://hakpax.org/">
+<link rel="alternate" hreflang="fr" href="https://hakpax.org/fr/">
+<link rel="alternate" hreflang="x-default" href="https://hakpax.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hakpax">
+<meta property="og:title" content="Hakpax: practise networking and security by doing">
+<meta property="og:description" content="Practise subnetting and the shell in a simulation, and keep real Linux commands in your pocket. Free, offline. Not released yet.">
+<meta property="og:url" content="https://hakpax.org/">
+<meta property="og:image" content="https://hakpax.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hakpax. Practise in a simulation. Keep the real commands in your pocket.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Hakpax releases" href="releases.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/onest-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
-  <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Hakpax logo">
-    <path d="M20 4H4V44H20M28 4H44V44H28" fill="none" stroke="var(--frame)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path d="M12 12H14Q17 12 17 15V21.5L20 24L17 26.5V33Q17 36 14 36H12M36 12H34Q31 12 31 15V21.5L28 24L31 26.5V33Q31 36 34 36H36" fill="none" stroke="var(--brace)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <h1>Hakpax</h1>
-  <p class="line">Real commands, in scope.</p>
-  <p class="about">An offline IT and security practice companion. Open source, no account, no connection needed.</p>
-  <p class="soon">Coming soon</p>
-  <p class="contact"><a href="mailto:info@hakpax.org">info@hakpax.org</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="hk-m" viewBox="0 0 48 48"><path d="M20 4H4V44H20M28 4H44V44H28" class="hk-f"/><path d="M12 12H14Q17 12 17 15V21.5L20 24L17 26.5V33Q17 36 14 36H12M36 12H34Q31 12 31 15V21.5L28 24L31 26.5V33Q31 36 34 36H36" class="hk-b"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 6.5L12 13l8.5-6.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 0 1 0-17zM12 7.5V12l3 2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 0 1 0-17zM12 11v5M12 8v.01"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v5.5l-5.6 10.5H19.6L14 9V3.5M7.2 15h9.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 1 0 6a3 3 0 0 1 0-6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 4.5a6 6 0 1 1 0 12a6 6 0 0 1 0-12zM15 15l5 5"/></symbol>
+  <symbol id="i-ref" viewBox="0 0 24 24"><path d="M6 3.5h8.5l4 4v13H6zM14.5 3.5v4h4M9 12h6.5M9 15.5h6.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M5 5a14 14 0 0 1 14 14M5 10.5A8.5 8.5 0 0 1 13.5 19M5.5 18.5v.01"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="hk-lockup" href="./" aria-label="Hakpax, home"><svg class="hk-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#hk-m"/></svg><span class="hk-wm">Hakpax</span></a>
+    <a class="lang" href="fr/" hreflang="fr" lang="fr">Français</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <p class="eyebrow">For networking and security students and self-learners</p>
+      <h1 id="h1"><span>Practise in a simulation.</span> <span>Keep the real commands in your pocket.</span></h1>
+      <div class="hero__text">
+        <p class="lead">Subnetting, permissions and routing exercises that check your answer, a shell to practise in, and a searchable cheat sheet of real Linux commands, on your phone or laptop.</p>
+        <ul class="facts"><li>Free</li><li>Offline</li><li>No account</li></ul>
+        <div class="status"><p class="tag"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Not released yet</p><p>For <strong>Android, Linux and Windows</strong>. Not available for iPhone or Mac.</p></div>
+        <p class="cta"><a class="btn" href="mailto:release@hakpax.org?subject=Hakpax%20release"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Get one e-mail at release</span></a></p>
+        <p class="note">From <span class="addr">release@hakpax.org</span>, once, when version 0.1 is out. We will not use your address again. Or <a href="releases.xml" type="application/atom+xml">follow the release feed</a> (no e-mail needed).</p>
+      </div>
+      <figure class="bench">
+        <div class="device" role="img" aria-label="Design preview, Hakpax subnet trainer: for 192.168.10.70/26 a broadcast answer of 192.168.10.128 is marked wrong and 192.168.10.127 shown."><div class="pv" aria-hidden="true">
+          <div class="pv-bar"><span class="pv-ib"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-back"/></svg></span><span class="pv-tt">Subnet trainer</span></div>
+          <div class="pv-body">
+            <div class="pv-bdgs"><span class="pv-bdg pv-bdg--muted"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Simulated, on this device</span></div>
+            <div class="pv-card"><span class="pv-lab">Given</span><span class="pv-mono pv-given">192.168.10.70/26</span></div>
+            <div class="pv-fld pv-fld--wide"><span class="pv-lb">Network address</span>
+              <span class="pv-in"><span class="pv-val">192.168.10.64</span><span class="pv-res pv-res--ok"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Correct</span></span></div>
+            <div class="pv-fld pv-fld--bad"><span class="pv-lb">Broadcast address</span>
+              <span class="pv-in"><span class="pv-val">192.168.10.128</span><span class="pv-res pv-res--bad"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>Not quite</span></span>
+              <span class="pv-help">Right answer: <b>192.168.10.127</b></span></div>
+            <div class="pv-fld pv-fld--wide"><span class="pv-lb">Usable hosts</span>
+              <span class="pv-in"><span class="pv-val">62</span><span class="pv-res pv-res--ok"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Correct</span></span></div>
+            <div class="pv-info"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><p><b>Not quite.</b> A /26 block has 64 addresses; this one runs from .64 to .127. The broadcast is the last: 192.168.10.127.</p></div>
+            <div class="pv-bts"><span class="pv-btn">Check</span></div>
+          </div>
+        </div></div>
+        <figcaption class="caption"><span>App design for version 0.1.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band practise">
+    <div class="wrap">
+      <h2 id="b2">Practise without building a lab</h2>
+      <ul class="topics"><li>Subnetting</li><li>File permissions</li><li>Number conversion</li><li>Routing</li><li>Packet decoding</li></ul>
+      <div class="practise__row">
+        <div class="body"><p>The trainers check your answer and show the right one. Terminal missions are short tasks in a practice shell: make a script executable, run it, check its log.</p><p>Trainers and missions are <strong>a simulation on your device</strong>: nothing you type there reaches a real network.</p></div>
+        <div class="try">
+          <h3 class="try__label"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg><span>Try one</span></h3>
+          <p class="try__q"><code>10.0.5.200/27</code> — what is the broadcast address?</p>
+          <details class="try__a">
+            <summary><svg class="ic try__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg><span>Show the answer</span></summary>
+            <p><strong class="try__val"><code>10.0.5.223</code>.</strong> A /27 block has 32 addresses; this one runs from .192 to .223, and the broadcast is the last one. In the app, the trainer checks what you type.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--lift">
+    <div class="wrap split">
+      <div>
+        <h2 id="b3">Forgot a command? Find it on your phone.</h2>
+        <div class="body"><p>Search, open the note: the command, what it does, <strong>its danger level and a slot for your own target</strong>. No connection needed.</p><p><strong>Real Linux commands, written to run as shown.</strong> Found one that doesn’t work? <a href="mailto:info@hakpax.org?subject=Wrong%20command">Tell us</a> and we fix it.</p><p>Commands used in security testing are marked in the app, with a reminder: run them only on machines you own or are allowed to test.</p></div>
+      </div>
+      <figure>
+        <div class="duo">
+          <div class="device device--search" role="img" aria-label="Design preview of Hakpax: a search for &quot;listening ports&quot; lists three commands, the first selected: sudo ss -tlnp."><div class="pv pv--search" aria-hidden="true">
+            <p class="pv-grp"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-ref"/></svg>Commands · 3</p>
+            <div class="pv-lst">
+              <div class="pv-row pv-row--hit"><span class="pv-t">Show listening TCP ports</span><span class="pv-cmd">sudo ss -tlnp</span><span class="pv-bdg pv-bdg--muted"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="nw">Read-only</span></span></div>
+              <div class="pv-row"><span class="pv-t">Show listening UDP ports</span><span class="pv-cmd">sudo ss -ulnp</span><span class="pv-bdg pv-bdg--muted"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="nw">Read-only</span></span></div>
+              <div class="pv-row"><span class="pv-t">Find the program using a port</span><span class="pv-cmd">sudo lsof -i :<span class="pv-tok">&lt;port&gt;</span></span><span class="pv-bdg pv-bdg--muted"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="nw">Read-only</span></span></div>
+            </div>
+            <div class="pv-fill"></div>
+            <div class="pv-dock">
+              <div class="pv-chips"><span class="pv-chip">All</span><span class="pv-chip pv-chip--sel"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Commands</span></div>
+              <div class="pv-srch"><span class="pv-ib"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-back"/></svg></span><span class="pv-q">listening ports</span><span class="pv-cur"></span></div>
+            </div>
+          </div></div>
+          <div class="device" role="img" aria-label="Design preview of Hakpax: the note for sudo ss -tlnp, with a Copy button, what it does and its danger level, Read-only."><div class="pv" aria-hidden="true">
+            <div class="pv-bar"><span class="pv-ib"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-back"/></svg></span><span class="pv-tt">Note</span><span class="pv-ib"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span></div>
+            <div class="pv-body">
+              <p class="pv-h">Show listening TCP ports</p>
+              <div class="pv-bdgs"><span class="pv-bdg">Linux</span><span class="pv-bdg pv-bdg--muted"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="nw">Read-only</span></span></div>
+              <div class="pv-code"><div class="pv-ch"><span class="pv-sh">bash</span><span class="pv-cpy"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy</span></div>
+                <p class="pv-pre"><span class="pv-pr">$ </span>sudo ss -tlnp</p></div>
+              <div class="pv-ns"><p class="pv-h3">What it does</p><p>Lists the TCP ports that wait for connections, with the program behind each one. Without sudo, all ports are listed, but only your own programs are named.</p></div>
+              <div class="pv-ns pv-ns--opts"><p class="pv-h3">Options</p><ul class="pv-opts"><li><code>-t</code> TCP</li><li><code>-l</code> listening</li><li><code>-n</code> numbers instead of names</li><li><code>-p</code> the program</li></ul></div>
+            </div>
+          </div></div>
+        </div>
+        <figcaption class="caption">App design for version 0.1.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--deep">
+    <div class="wrap">
+      <h2 id="b4">The tools you keep opening</h2>
+      <ul class="tools"><li>IPv4 subnet calculator</li><li>Hashes</li><li>Base64 and hex</li><li>JSON</li><li>Regular expressions</li><li>Ports, DNS and HTTP status references</li></ul>
+      <p class="after-list">All work offline, on your device.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 id="b5">Good to know</h2>
+      <div class="faq">
+        <div class="qa"><h3>Who makes Hakpax?</h3> <p>An independent open-source project, published as the Hakpax project. It is based on T2DECODE, free software by the French association TUTODECODE, and its courses come from TUTODECODE under <span class="nw">CC BY-NC-SA 4.0.</span> The association does not make or endorse Hakpax. The source code will be public at release, so anyone can read what the app does.</p></div>
+        <div class="qa"><h3>What languages is it in?</h3> <p>At release, English and French: the courses, with quizzes and learning paths, and the trainers, missions, cheat sheet and tools.</p></div>
+        <div class="qa"><h3>Can I use it in class?</h3> <p>Yes. It is free, needs no accounts and runs offline on each learner’s device, and the practice is a simulation. Teaching networking or security? <a href="mailto:info@hakpax.org?subject=In%20class">Tell us what your class would need.</a></p></div>
+        <div class="qa"><h3>When is it out?</h3> <p>There is no date yet. Version 0.1, for Android, Linux and Windows, is being built and checked.</p></div>
+        <div class="qa"><h3>What does it cost?</h3> <p>Nothing. Free and open source (GPL v3), no account, no ads.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--bench">
+    <div class="wrap">
+      <div class="last">
+        <h2 id="b6">Want to know when it’s out?</h2>
+        <p><a class="btn" href="mailto:release@hakpax.org?subject=Hakpax%20release"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Get one e-mail at release</span></a></p>
+        <p class="note">From <span class="addr">release@hakpax.org</span>, once, when version 0.1 is out. We will not use your address again.</p>
+        <p class="feedline"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#i-feed"/></svg><span><a href="releases.xml" type="application/atom+xml">Follow the release feed</a> (Atom; works in any feed reader, no e-mail needed)</span></p>
+      </div>
+    </div>
+  </section>
 </main>
+<footer class="foot" aria-label="Site information">
+  <div class="wrap">
+    <p class="foot__brand"><a class="hk-lockup" href="./" aria-label="Hakpax, home"><svg class="hk-mark hk-mark--blue" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#hk-m"/></svg><span class="hk-wm">Hakpax</span></a><span class="foot__sig">Real commands, in scope.</span></p>
+    <p>Published by the Hakpax project. <a class="addr" href="mailto:info@hakpax.org">info@hakpax.org</a> <span aria-hidden="true">·</span> Security reports: <a class="addr" href="mailto:security@hakpax.org">security@hakpax.org</a></p>
+    <ul class="foot__links">
+      <li><a href="privacy/" aria-current="false">Privacy</a></li>
+      <li><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
+    </ul>
+    <p>Free software, GPL v3. Courses by TUTODECODE, <span class="nw">CC BY-NC-SA 4.0.</span><br>This site sets no cookies, has no trackers and loads nothing from other websites.</p>
+  </div>
+</footer>
 </body>
 </html>

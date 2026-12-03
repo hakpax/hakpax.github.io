@@ -1,0 +1,421 @@
+/* 0. Fonts, self-hosted (SIL Open Font License 1.1; licence texts sit beside the files). Variable WOFF2 files,
+   subset to Latin + Latin-1 Supplement + Latin Extended-A + general punctuation (see src/assets/fonts/README.md).
+   Onest has no italic: the footer's italic brand line is a synthesised oblique, as with the fallback fonts. */
+@font-face { font-family: "Onest"; src: url("fonts/onest-var.woff2") format("woff2");
+             font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-var.woff2") format("woff2");
+             font-weight: 100 800; font-style: normal; font-display: swap; }
+
+/* Hakpax pre-release site. One stylesheet; built from prototype v4.1.
+   DARK-FIRST: the dark values are the base; the light theme applies only when the visitor's system asks for it.
+   The design previews always show the app's DARK theme.
+   Rules: tokens from 02-brand-web.md 4.1 only; the warm brace colour lives in the LOGO block only; the ACCENT
+   colour is for the button, links, the answer disclosure and focus only; emphasis comes from size, weight and
+   the brightest ink. No third-party requests, no JavaScript, WCAG 2.2 AA. 404.html carries its own small copy.
+   Fonts: when site.toml [fonts] self_hosted = true, the build puts the @font-face rules (src/css/fonts.css) here. */
+
+/* 1. Tokens (02-brand-web.md 4.1). Dark is the base. */
+:root {
+  --bg:#0A1624; --surface:#10202F; --raised:#172A3B; --code:#07111C; --text:#E6F0F8; --muted:#8097AB;
+  --border:#5A7A96; --divider:#31485D; --accent:#5CC8FF; --on-accent:#03121D; --accent-c:#1C3B50;
+  --focus:#5CC8FF; --danger:#FF9A8F; --success:#7FE0A8; --info:#AFC0D3; --grid:#132436;
+  color-scheme: dark;
+}
+@media print, (prefers-color-scheme: light) {
+  :root {
+    --bg:#F3F7FA; --surface:#FFFFFF; --raised:#EAF1F6; --code:#EAF1F6; --text:#0B1A28; --muted:#566A7C;
+    --border:#7389A0; --divider:#C0CAD4; --accent:#0A6AA6; --on-accent:#FFFFFF; --accent-c:#E6F0F6;
+    --focus:#0A6AA6; --danger:#B3261E; --success:#1E6B3A; --info:#3E5670; --grid:#E3EAF0;
+    color-scheme: light;
+  }
+}
+/* Roles built from the tokens. Three levels of ink make the hierarchy:
+   --text for anchors (headings, highlights), --ink-2 for running text, --muted for small print. */
+:root {
+  --ink-2: var(--info);          /* body copy: 9.8:1 dark, 7.0:1 light on the page */
+  --deep: var(--code);           /* the deepest band (tools, bench under the previews) */
+  --grid-line: var(--grid);      /* the drafting grid on the benches */
+  --font-text: Onest, Inter, "Segoe UI", Roboto, "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --wrap: 72rem;
+  --pad: 1rem;
+}
+@media print, (prefers-color-scheme: light) { :root { --deep: var(--raised); --grid-line: var(--surface); } }
+
+/* LOGO colours: the only place the brace colour may appear (02-brand-web.md 4.3). */
+:root { --logo-frame:#5CC8FF; --logo-brace:#FF6E40; --logo-brace-blue:#E6F0F8; }
+@media print, (prefers-color-scheme: light) { :root { --logo-frame:#0A6AA6; --logo-brace:#D9431F; --logo-brace-blue:#0B1A28; } }
+.hk-mark       { display:block; flex:none; width:1.43em; height:1.43em; --f:var(--logo-frame); --b:var(--logo-brace); }
+.hk-mark--blue { --b:var(--logo-brace-blue); }
+.hk-f { fill:none; stroke:var(--f); stroke-width:4; stroke-linecap:butt; stroke-linejoin:miter; }
+.hk-b { fill:none; stroke:var(--b); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+/* end of LOGO colours */
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font: 400 1rem/1.5 var(--font-text); overflow-wrap: break-word; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1, h2, h3 { color: var(--text); }
+/* No automatic hyphenation (QA round, Q1): Firefox ignores hyphenate-limit-chars and split short words in the H1
+   ("simu-lation"). A word wider than the line still wraps (overflow-wrap on body), without a hyphen. */
+ul { padding: 0; }
+strong, b { color: var(--text); font-weight: 650; }
+code { font-family: var(--font-mono); font-size: .94em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* No-wrap groups (build.py NOWRAP: "Retrouve-la", "d’e-mail)", "CC BY-NC-SA 4.0."): a plain inline span over a
+   whole space-delimited token. Inline, not inline-block: Firefox exposes an inline-block as an object of its own,
+   so screen readers read "Reçois un / e-mail / à la sortie" as three pieces (QA round, A2). A nowrap group wider
+   than its line would stick out of it, so every group sits in a size container, and where the container is
+   narrower than the group needs, the group wraps like ordinary text. Each limit is the largest need of its
+   groups (build.py NOWRAP_CONTEXTS and NOWRAP_WIDTHS: the groups measured in the shipped fonts, plus what shares
+   their line); the build refuses a group that is unlisted, in no container, or needs more than its limit. In
+   practice only 200 % text on a 320-360 px phone gets there. A browser without container queries lets every
+   group wrap (last rule). */
+.nw { white-space: nowrap; }
+h1, h2 { container: heading / inline-size; }
+.qa, .foot .wrap { container: text / inline-size; }
+.note, .body > p, .try__a > p, .doc p { container: para / inline-size; }
+p:has(> .btn) { container: button / inline-size; }
+.feedline { container: feedline / inline-size; }
+.pv { container: pv / inline-size; }
+@container heading (width < 5.55em) { .nw { white-space: normal; } }
+@container text (width < 8.75em) { .nw { white-space: normal; } }
+@container para (width < 5.8em) { .nw { white-space: normal; } }
+@container button (width < 7.45em) { .nw { white-space: normal; } }
+@container feedline (width < 6.05em) { .nw { white-space: normal; } }
+@container pv (width < 176px) { .nw { white-space: normal; } }
+@supports not (container-type: inline-size) { .nw { white-space: normal; } }
+/* Skip link (UX spec 4.1, visual design 6): first focusable element, hidden until focused, then top left. */
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 10; display: inline-flex; align-items: center;
+        min-height: 3rem; padding: 0 1rem; background: var(--accent); color: var(--on-accent);
+        font: 600 .9375rem/1.2 var(--font-text); text-decoration: none; border-radius: 2px; }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden;
+                    white-space: nowrap; }
+main:focus { outline: none; }   /* the skip link's target; main itself is not a control */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5;
+      stroke-linecap: square; stroke-linejoin: miter; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+@media (min-width: 37.5em) { :root { --pad: 2rem; } }
+@media (min-width: 60em)   { :root { --pad: 3rem; } }
+
+/* 3. Header */
+.top { border-bottom: 1px solid var(--divider); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1rem; min-height: 3.5rem; }
+.hk-lockup { display: inline-flex; align-items: center; gap: .43em; font-size: 1.0625rem; min-height: 3rem; color: var(--text); text-decoration: none; }
+@media (min-width: 37.5em) { .top .hk-lockup { font-size: 1.25rem; } }
+.hk-wm { font-family: var(--font-text); font-weight: 600; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+.lang { display: inline-flex; align-items: center; min-height: 3rem; min-width: 3rem; padding: 0 .25rem; font-weight: 600; font-size: .9375rem; }
+
+/* 4. The one button: accent fill, 10 px notch top right (gradient, so focus is not clipped).
+   It is the only filled, accent-coloured shape on the page. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .625rem;
+  min-height: 3.25rem; padding: .75rem 1.125rem; max-width: 100%;
+  background: linear-gradient(225deg, transparent 7.07px, var(--accent) 0);
+  color: var(--on-accent); border-radius: 2px; font: 700 1.0625rem/1.3 var(--font-text); text-decoration: none; text-align: center;
+}
+.btn:hover { background: linear-gradient(225deg, transparent 7.07px, color-mix(in srgb, var(--accent) 86%, var(--text)) 0); }
+.btn .ic { width: 1.375rem; height: 1.375rem; stroke-width: 1.75; }
+.btn span { min-width: 0; overflow-wrap: anywhere; }
+.btn:focus-visible { outline-offset: 3px; }
+.addr { font-family: var(--font-mono); font-size: .92em; overflow-wrap: anywhere; }
+.note { font-size: .875rem; line-height: 1.45; color: var(--muted); max-width: 30rem; }
+.note a, .feedline a { font-weight: 600; }
+
+/* Facts and status: plain text, never a box, never a pointer. The facts are bold words between thin
+   rules; the status is a mono, upper-case label with a clock, like a status line in a terminal. */
+/* Each rule sits in the column gap before its item, outside the item; the list clips horizontally at its own
+   edges, so the rule of an item that starts a line (wrapped row) is cut away: a separator never starts a line
+   (QA round, Q2). */
+.facts { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem calc(1.5rem + 1px);
+         clip-path: inset(-.5rem 0); color: var(--text); font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+.facts li { position: relative; }
+.facts li::before { content: ""; position: absolute; inset-inline-start: calc(-.75rem - 1px); top: calc(50% - .55em);
+                    width: 1px; height: 1.1em; background: var(--border); }
+.status { display: grid; gap: .25rem; justify-items: start; max-width: 36rem; }
+.tag { display: inline-flex; align-items: center; gap: .45rem; color: var(--text);
+       font: 700 .8125rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.tag .ic { width: 1.125rem; height: 1.125rem; stroke-width: 1.75; }
+
+/* 5. Hero */
+.hero { padding-block: 1rem 0; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.eyebrow { color: var(--text); font-weight: 600; font-size: 1rem; line-height: 1.35; padding-left: .75rem; border-left: 3px solid var(--border); }
+.hero h1 { margin-top: .625rem; font-size: clamp(1.875rem, 1.2rem + 3.2vw, 3.5rem); line-height: 1.1; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: .625rem; margin-top: .75rem; align-content: start; }
+.lead { max-width: 36rem; }
+.cta { margin-top: .125rem; }
+
+/* The design preview sits on a deep drafting-grid bench (grid never behind text, 02-brand-web.md 7). */
+.bench {
+  margin-top: 1.25rem; margin-inline: calc(-1 * var(--pad)); padding: 1.25rem var(--pad) .875rem;
+  border-block: 1px solid var(--divider);
+}
+.bench, .band--bench {
+  background-color: var(--deep);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px;
+}
+.bench .device { margin-inline: auto; }
+.caption { margin-top: .75rem; font-size: .875rem; color: var(--muted); text-align: center; }
+.caption span { background: var(--deep); padding: .125rem .375rem; }
+
+@media (min-width: 60em) {
+  .hero { padding-block: 3.5rem 0; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr) 28rem; column-gap: 4rem; grid-template-areas: "eyebrow eyebrow" "h1 h1" "text bench"; }
+  .eyebrow { grid-area: eyebrow; justify-self: start; font-size: 1.125rem; }
+  .hero h1 { grid-area: h1; margin-top: .875rem; }
+  .hero h1 > span { display: block; }
+  .hero__text { grid-area: text; gap: 1.25rem; margin-top: 2.5rem; }
+  .lead { font-size: 1.1875rem; line-height: 1.55; }
+  .facts { font-size: 1.1875rem; }
+  .bench { grid-area: bench; margin: 2.5rem 0 -6rem; padding: 2rem 1.5rem 1.25rem; position: relative; z-index: 1; border: 1px solid var(--divider); border-radius: 2px; }
+}
+
+/* 6. Sections */
+.band { padding-block: 1.5rem; }
+@media (min-width: 37.5em) { .band { padding-block: 2.25rem; } }
+.band--lift { background: var(--surface); border-block: 1px solid var(--divider); }
+.band--deep { background: var(--deep); border-block: 1px solid var(--divider); }
+.band + .band { border-top: 0; }
+h2 { font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem); line-height: 1.15; font-weight: 750; letter-spacing: -.015em; text-wrap: balance; max-width: 40rem; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; margin-top: 1rem; max-width: 40rem; }
+@media (min-width: 60em) {
+  .band { padding-block: 4.5rem; }
+  .body { font-size: 1.0625rem; line-height: 1.6; }
+}
+
+/* Block 2: the five class topics are the largest type after the headline. */
+@media (min-width: 60em) { .practise { padding-top: 9rem; } }   /* room for the hero preview that overhangs */
+.topics { list-style: none; margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: .1em;
+          color: var(--text); font-size: clamp(1.625rem, 1rem + 2.4vw, 2.75rem); line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
+/* From 40em the topics flow inline between muted dots. Each dot sits before its topic, in a 1.1em strip;
+   the list is shifted left by that strip and clipped, so a dot never starts or ends a line. */
+@media (min-width: 40em) {
+  .topics { display: flex; flex-wrap: wrap; margin-left: -1.1em; clip-path: inset(-.25em -.25em -.25em 1.1em); }
+  .topics li { position: relative; padding-left: 1.1em; min-width: 0; }
+  .topics li::before { content: "·" / ""; position: absolute; left: 0; width: 1.1em; text-align: center; color: var(--muted); font-weight: 400; }
+}
+.practise__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-top: 1.25rem; }
+.practise__row .body { margin-top: 0; }
+@media (min-width: 60em) { .practise__row { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4rem; margin-top: 2rem; align-items: start; } }
+
+/* "Try one": an exercise card, not a button. The answer opens in place with <details>; the summary is
+   the card's only control and uses the link colour. Works without CSS (native disclosure). */
+.try { max-width: 34rem; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
+.try__label { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-bottom: 1px solid var(--divider);
+              color: var(--text); font: 700 .8125rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.try__label .ic { width: 1.125rem; height: 1.125rem; }
+.try__q { padding: 1rem 1rem .875rem; color: var(--text); font-size: 1.1875rem; line-height: 1.4; font-weight: 600; }
+.try__q code { font-size: .95em; font-weight: 700; overflow-wrap: anywhere; }   /* one piece unless it cannot fit (200 % text) */
+.try__a summary { display: flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1rem;
+                  border-top: 1px dashed var(--border); color: var(--accent); font-weight: 650; cursor: pointer; list-style: none; }
+.try__a summary::-webkit-details-marker { display: none; }
+.try__a summary span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.try__a summary:hover span { text-decoration-thickness: 2px; }
+.try__a summary:focus-visible { outline-offset: -2px; }
+.try__chev { width: 1.25rem; height: 1.25rem; stroke-width: 2; }
+.try__a[open] .try__chev { transform: rotate(90deg); }
+.try__a p { padding: .25rem 1rem 1rem; }
+.try__val { display: block; margin-bottom: .25rem; font: 700 1.25rem/1.35 var(--font-text); }
+.try__val code { font: inherit; font-family: var(--font-mono); }   /* the address in mono, its sentence period not */
+@media (min-width: 60em) { .try__q { font-size: 1.3125rem; padding: 1.25rem 1.25rem 1rem; } .try__a summary, .try__a p, .try__label { padding-inline: 1.25rem; } }
+
+/* Block 3: preview beside the text on desktop. */
+.split { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60em) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; } }
+.duo { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+@media (min-width: 40em) { .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; } }
+/* Phone (below 40em): the pictures stay at full scale, so no text inside is under 12 px, and are cropped
+   to their essence instead (14-po-acceptance-v4.md 2.3):
+   - trainer: the network and usable-host fields are hidden; the given address, the wrong broadcast field
+     with the right answer, the explanation and Check remain;
+   - block 3: the note screen only, without its Options list; the search screen returns from 40em.
+   No alt names what is hidden here, so every alt holds at every width. */
+/* The rule itself closes section 9, after the rules it overrides. */
+
+/* Block 4: tool names in the "command" treatment: mono, plain lines, no boxes. */
+/* Phone: one flowing line of names between muted dots; from 40em a list in columns. */
+.tools { list-style: none; margin-top: 1rem; max-width: 60rem; color: var(--text); font: 500 1.0625rem/1.55 var(--font-mono); }
+.tools li { display: inline; }
+/* A separator never starts a line (QA round, Q2): the no-break space keeps the dot with the name before it. Where
+   even the longest last word with its dot ("hexadécimal ·", "expressions ·": 13 ch) does not fit the line (200 %
+   text at 320 px), the names go one per line, without dots; below 12 ch "sous-réseaux" may wrap too. */
+.tools { container: tools / inline-size; }
+.tools li:not(:last-child)::after { content: "\a0· " / ""; color: var(--muted); }
+@container tools (width < 13ch) { .tools li { display: block; } .tools li:not(:last-child)::after { content: none; } }
+@container tools (width < 12ch) { .tools .nw { white-space: normal; } }
+@media (min-width: 40em) {
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem 2rem; margin-top: 1.25rem; line-height: 1.4; }
+  /* a hanging "›" (1ch in the mono font) instead of a flex row: the text stays one inline flow, so a no-wrap
+     group inside a name ("sous-réseaux", QA 18 D7) is not turned into a flex item of its own */
+  .tools li { padding-inline-start: calc(1ch + .625rem); }
+  .tools li::before { content: "›" / ""; display: inline-block; width: calc(1ch + .625rem);
+                      margin-inline-start: calc(-1ch - .625rem); color: var(--muted); }
+  .tools li:not(:last-child)::after { content: none; }
+}
+@media (min-width: 60em) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 1.125rem; } }
+.after-list { margin-top: 1rem; }
+
+/* Block 5: Good to know. Plain questions and answers, no accordion. */
+.faq { margin-top: 1.25rem; max-width: 60rem; }
+/* Phone: run-in questions (the h3 starts the answer's line), so five answers fit in about one screen. */
+.qa { padding-block: .625rem; border-top: 1px solid var(--divider); line-height: 1.45; }
+.qa:last-child { border-bottom: 1px solid var(--divider); }
+.qa h3, .qa p { display: inline; }
+.qa h3 { font-size: 1rem; line-height: inherit; font-weight: 700; }
+@media (min-width: 48em) {
+  .qa { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2rem; padding-block: 1.125rem; }
+  .qa h3, .qa p { display: block; }
+  .qa h3 { font-size: 1.0625rem; line-height: 1.35; }
+}
+@media (min-width: 60em) { .qa h3 { font-size: 1.125rem; } .qa p { font-size: 1.0625rem; line-height: 1.6; } }
+
+/* Block 6: the action once more, on the same bench as the hero picture. */
+.band--bench { border-top: 1px solid var(--divider); }
+.last { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: 1.25rem .75rem; background: var(--surface);
+        border: 1px solid var(--border); border-radius: 2px; max-width: 46rem; }
+/* Phone: no card and no grid behind the text (02-brand-web 7), so the button keeps one line. */
+@media (max-width: 37.49em) {
+  .band--bench { background-image: none; }
+  .last { padding: 0; background: none; border: 0; }
+}
+@media (min-width: 37.5em) { .last { padding: 1.75rem 1.5rem; gap: .875rem; } }
+@media (min-width: 60em) { .last { padding: 2.5rem 3rem; } }
+.feedline { display: flex; align-items: flex-start; gap: .5rem; font-size: .9375rem; line-height: 1.45; }
+.feedline .ic { width: 1.25rem; height: 1.25rem; margin-top: .0625rem; color: var(--muted); stroke-width: 2; }
+.feedline span { min-width: 0; }
+
+/* 7. Footer: small print. */
+.foot { padding-block: 1.75rem 2rem; border-top: 1px solid var(--divider); font-size: .875rem; line-height: 1.55; color: var(--muted); }
+.foot .wrap { display: grid; gap: .875rem; }
+.foot .hk-lockup { font-size: 1.0625rem; }
+.foot__brand { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; }
+.foot__sig { font-style: italic; }
+.foot p { max-width: 46rem; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; }
+.foot__links a { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; font-size: .9375rem; }
+
+/* 8. Privacy page */
+.doc { padding-block: 2.5rem 4rem; }
+.doc h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1.1; letter-spacing: -.015em; }
+.doc .updated { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
+.doc section { margin-top: 2rem; max-width: 42.5rem; }
+.doc h2 { font-size: 1.375rem; line-height: 1.3; }
+.doc section p { margin-top: .5rem; font-size: 1.0625rem; line-height: 1.65; }
+
+/* 9. Design previews: live HTML pictures of app screens in the app's DARK theme, whatever the site theme.
+   The device scope re-declares the app's dark tokens (design-final/01-design-system.html .t-dark) so nothing
+   inside follows the page's light values. role="img" + aria-label carries the alt; sizes in px on purpose. */
+.device {
+  --bg:#0A1624; --surface:#10202F; --raised:#172A3B; --code:#07111C; --text:#E6F0F8; --muted:#8097AB;
+  --border:#5A7A96; --divider:#31485D; --accent:#5CC8FF; --on-accent:#03121D; --accent-c:#1C3B50;
+  --danger:#FF9A8F; --success:#7FE0A8; --info:#AFC0D3;
+  color-scheme: dark;
+  width: 100%; max-width: 376px; padding: 8px; border-radius: 28px;
+  background: var(--surface); border: 1px solid var(--divider);
+  box-shadow: 0 24px 48px -24px rgba(2, 8, 14, .66);
+}
+.pv {
+  width: 100%; background: var(--bg); color: var(--text);
+  border: 1px solid var(--divider); border-radius: 20px; overflow: hidden;
+  font: 400 16px/1.5 var(--font-text); overflow-wrap: anywhere; text-align: left;
+}
+.pv * { margin: 0; color: inherit; }
+.pv .ic { width: 24px; height: 24px; }
+.pv-bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 4px; border-bottom: 1px solid var(--divider); }
+.pv-ib { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.pv-tt { flex: 1; min-width: 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
+.pv-body { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 18px; }
+.pv-lab { font: 500 12px/1.35 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pv-mono { font-family: var(--font-mono); }
+.pv-bdgs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-bdg { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 2px 8px; max-width: 100%;
+          font: 600 12px/1.3 var(--font-mono); letter-spacing: .02em; border: 1px solid var(--border); border-radius: 2px; color: var(--text); }
+.pv-bdg .ic { width: 16px; height: 16px; }
+.pv-bdg--muted { color: var(--muted); }
+.pv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px; display: grid; gap: 4px; }
+.pv-given { font-size: 18px; font-weight: 600; }
+.pv-fld { display: grid; gap: 4px; }
+.pv-lb { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.pv-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 48px; padding: 6px 12px;
+         background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
+.pv-val { font: 600 15px/1.4 var(--font-mono); }
+.pv-res { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.pv-res .ic { width: 18px; height: 18px; stroke-width: 2; }
+.pv-res--ok { color: var(--success); }
+.pv-res--bad { color: var(--danger); }
+.pv-fld--bad .pv-in { border: 2px solid var(--danger); padding: 5px 11px; }
+.pv-help { font-size: 13px; line-height: 1.4; }
+.pv-help b { font-family: var(--font-mono); font-weight: 700; }
+.pv-info { display: flex; gap: 10px; align-items: flex-start; padding: 12px; background: var(--surface);
+           border: 1px solid var(--border); border-left: 4px solid var(--danger); border-radius: 2px; }
+.pv-info .ic { color: var(--danger); }
+.pv-info p { font-size: 14px; line-height: 1.45; }
+.pv-bts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
+          font-size: 15px; font-weight: 600; border-radius: 2px; color: var(--on-accent);
+          background: linear-gradient(225deg, transparent 7.07px, var(--accent) 0); }
+/* search screen */
+.pv--search { display: flex; flex-direction: column; }
+.pv-grp { display: flex; align-items: center; gap: 8px; padding: 16px 16px 8px; font: 500 12px/1.35 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pv-grp .ic { width: 16px; height: 16px; }
+.pv-lst { background: var(--surface); border-block: 1px solid var(--divider); }
+.pv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 10px 12px 10px 16px; }
+.pv-row .pv-t { grid-column: 1 / -1; }
+.pv-row + .pv-row { border-top: 1px solid var(--divider); }
+.pv-row--hit { box-shadow: inset 4px 0 0 var(--accent); background: var(--accent-c); }
+.pv-row--hit .pv-bdg--muted { color: var(--text); }   /* muted on the selected tint is 3.9:1: use text */
+.pv-t { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.pv-cmd { font: 600 13.5px/1.4 var(--font-mono); }
+.pv-tok { color: var(--accent); border-bottom: 1px dashed var(--accent); }
+.pv-fill { flex: 1; min-height: 32px; }
+.pv-dock { padding: 8px 12px 14px; display: grid; gap: 8px; border-top: 1px solid var(--divider); }
+.pv-chips { display: flex; gap: 8px; }
+.pv-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 2px; background: var(--surface); font-size: 14px; font-weight: 600; }
+.pv-chip--sel { background: var(--accent-c); border-color: var(--accent); }
+.pv-chip .ic { width: 18px; height: 18px; }
+.pv-srch { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px 0 0; background: var(--raised); border: 1px solid var(--accent); box-shadow: inset 0 0 0 1px var(--accent); border-radius: 2px; }
+.pv-srch .pv-ib { width: 40px; height: 40px; }
+.pv-srch .ic { width: 20px; height: 20px; }
+.pv-q { font: 400 15px/1.4 var(--font-mono); }
+.pv-cur { display: inline-block; width: 2px; height: 20px; background: var(--accent); }
+/* note screen */
+.pv-h { font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -.005em; }
+.pv-code { background: var(--code); border: 1px solid var(--border); border-radius: 2px; }
+.pv-ch { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 4px 0 12px; border-bottom: 1px solid var(--divider); }
+.pv-sh { font: 400 12px/1 var(--font-mono); color: var(--muted); }
+.pv-cpy { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+.pv-cpy .ic { width: 20px; height: 20px; }
+.pv-pre { padding: 12px; font: 500 15px/1.5 var(--font-mono); }
+.pv-pr { color: var(--muted); }
+.pv-ns { border-top: 1px solid var(--divider); padding-top: 12px; display: grid; gap: 6px; }
+.pv-h3 { font-size: 15px; font-weight: 700; }
+.pv-ns p { font-size: 15px; line-height: 1.5; }
+.pv-opts { list-style: none; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+.pv-opts code { display: inline-block; min-width: 2.25em; font: 600 14px/1.45 var(--font-mono); }
+@media (max-width: 39.99em) {
+  .device--search, .pv-ns--opts, .pv-fld--wide { display: none; }
+}
+
+/* 10. Motion and forced colours */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .btn, .pv-btn { border: 2px solid ButtonText; }
+  .try__a summary { color: LinkText; }
+}
+
+/* 11. Print: text only. The answer of "Try one" prints open where the engine supports ::details-content (QA round,
+   Q4); headings stay with what follows them. */
+@media print {
+  .bench, .split figure, .skip { display: none; }
+  h1, h2, h3 { break-after: avoid; }
+  .try__a::details-content { content-visibility: visible; display: block; height: auto; }
+  .try__chev { display: none; }
+}

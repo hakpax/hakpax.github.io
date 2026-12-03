@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-laKgQa6lZlxn2B5LDf1QvVrh57c5f2wPDFUzCdB3Cu0='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<title>Page not found · Hakpax</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* 0. Fonts, self-hosted (SIL Open Font License 1.1; licence texts sit beside the files). Variable WOFF2 files,
+   subset to Latin + Latin-1 Supplement + Latin Extended-A + general punctuation (see src/assets/fonts/README.md).
+   Onest has no italic: the footer's italic brand line is a synthesised oblique, as with the fallback fonts. */
+@font-face { font-family: "Onest"; src: url("/assets/fonts/onest-var.woff2") format("woff2");
+             font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+             font-weight: 100 800; font-style: normal; font-display: swap; }
+
+:root{--bg:#0A1624;--text:#E6F0F8;--muted:#8097AB;--divider:#31485D;--accent:#5CC8FF;--focus:#5CC8FF;color-scheme:dark;
+ --font-text:Onest,Inter,"Segoe UI",Roboto,"Noto Sans",system-ui,-apple-system,sans-serif}
+@media print,(prefers-color-scheme:light){:root{--bg:#F3F7FA;--text:#0B1A28;--muted:#566A7C;--divider:#C0CAD4;--accent:#0A6AA6;--focus:#0A6AA6;color-scheme:light}}
+/* LOGO colours: the only place the brace colour may appear. */
+:root{--logo-frame:#5CC8FF;--logo-brace:#FF6E40}
+@media print,(prefers-color-scheme:light){:root{--logo-frame:#0A6AA6;--logo-brace:#D9431F}}
+.hk-mark{width:1.43em;height:1.43em;flex:none;--f:var(--logo-frame);--b:var(--logo-brace)}
+.hk-f{fill:none;stroke:var(--f);stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter}
+.hk-b{fill:none;stroke:var(--b);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+/* end of LOGO colours */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--font-text);overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;top:.5rem;left:.5rem;z-index:10;display:inline-flex;align-items:center;min-height:3rem;padding:0 1rem;background:var(--accent);color:var(--bg);font:600 .9375rem/1.2 var(--font-text);text-decoration:none;border-radius:2px}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden;white-space:nowrap}
+main:focus{outline:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:46rem;margin-inline:auto;padding-inline:1rem}
+.top{border-bottom:1px solid var(--divider)}
+.top .wrap{display:flex;align-items:center;min-height:3.5rem}
+.hk-lockup{display:inline-flex;align-items:center;gap:.43em;min-height:3rem;font-size:1.0625rem;color:var(--text);text-decoration:none}
+.hk-wm{font-weight:600;letter-spacing:-.01em;line-height:1}
+main{padding-block:3rem 4rem}
+h1{margin:0;font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1.1;letter-spacing:-.015em}
+p{margin:1rem 0 0;font-size:1.0625rem}
+.fr{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="hk-m" viewBox="0 0 48 48"><path d="M20 4H4V44H20M28 4H44V44H28" class="hk-f"/><path d="M12 12H14Q17 12 17 15V21.5L20 24L17 26.5V33Q17 36 14 36H12M36 12H34Q31 12 31 15V21.5L28 24L31 26.5V33Q31 36 34 36H36" class="hk-b"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="hk-lockup" href="/" aria-label="Hakpax, home"><svg class="hk-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#hk-m"/></svg><span class="hk-wm">Hakpax</span></a>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <h1>Page not found.</h1>
+  <p>This page does not exist. <a href="/">Go to the home page.</a></p>
+  <p class="fr" lang="fr">Cette page n’existe pas. <a href="/fr/">Va à l’accueil en français.</a></p>
+</main>
+</body>
+</html>
