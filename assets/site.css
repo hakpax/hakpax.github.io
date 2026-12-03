@@ -149,6 +149,15 @@ main:focus { outline: none; }   /* the skip link's target; main itself is not a 
 .hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: .625rem; margin-top: .75rem; align-content: start; }
 .lead { max-width: 36rem; }
 .cta { margin-top: .125rem; }
+/* Short phone screens: at 360x560 the first screen must hold the whole button, in English and
+   French. Only on narrow AND short viewports the hero is set a little tighter; taller phones (360x640, 390x844)
+   and every wider screen are unchanged. No text changes; em units follow the reader's text size. */
+@media (max-width: 37.49em) and (max-height: 39em) {
+  .hero { padding-block: .5rem 0; }
+  .hero h1 { margin-top: .375rem; font-size: 1.5rem; }
+  .hero__text { gap: .5rem; margin-top: .5rem; }
+  .lead { line-height: 1.4; }
+}
 
 /* The design preview sits on a deep drafting-grid bench (grid never behind text, 02-brand-web.md 7). */
 .bench {
@@ -193,6 +202,9 @@ h2 { font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem); line-height: 1.15; font-
 @media (min-width: 60em) { .practise { padding-top: 9rem; } }   /* room for the hero preview that overhangs */
 .topics { list-style: none; margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: .1em;
           color: var(--text); font-size: clamp(1.625rem, 1rem + 2.4vw, 2.75rem); line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
+/* Short phone screens: the hero headline is set smaller there (see the hero block), so the topics follow it and
+   the headline stays the largest type. Same condition as the hero block; it sits here so it comes after the base rule. */
+@media (max-width: 37.49em) and (max-height: 39em) { .topics { font-size: 1.4375rem; } }
 /* From 40em the topics flow inline between muted dots. Each dot sits before its topic, in a 1.1em strip;
    the list is shifted left by that strip and clipped, so a dot never starts or ends a line. */
 @media (min-width: 40em) {
